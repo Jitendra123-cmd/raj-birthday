@@ -111,6 +111,22 @@ main #balloon{background:none;box-shadow:none}
 <p>I wish you good health, a happy heart, great results in your board exams and the courage to chase every dream you have. Happy birthday, my friend. Thank you for being you.</p>
 <p class="hand">Always your friend ❤️</p>
 
+<h2>Friendship time capsule</h2>
+<p class="c">Leave a note for your future self or a favorite memory from our school years. It stays in this browser.</p>
+<button id="prompt">Give me a writing prompt</button>
+<p class="c hand" id="promptText" aria-live="polite">Your class 9–12 memory goes here ✨</p>
+<label for="capsuleNote" class="hand">Your note</label>
+<textarea id="capsuleNote" maxlength="500" placeholder="Write a memory, a thank-you, or a message for the future…" style="display:block;font:inherit;padding:12px 14px;border-radius:16px;border:2px solid var(--pink);width:100%;max-width:480px;min-height:120px;margin:8px auto;background:#fff;color:#24152e;resize:vertical"></textarea>
+<button id="saveNote">Save to the time capsule</button>
+<button id="readNote">Open saved note</button>
+<button id="clearNote">Clear saved note</button>
+<p class="c hand" id="capsuleStatus" aria-live="polite"></p>
+
+<h2>Share the surprise</h2>
+<p class="c">Send Raj this birthday page so he can open it on his own device.</p>
+<button id="sharePage">Share this page</button>
+<p class="c hand" id="shareStatus" aria-live="polite"></p>
+
 <h2>Four classes, one friendship</h2>
 <ol>
 <li><b>Class 9</b>Where it all began.</li>
@@ -144,6 +160,13 @@ blow.onclick=()=>{const out=cake.classList.toggle('out');blow.textContent=out?'L
 songs.push([["🎶 The curtain rises for Raj 🎶","C.5 E.5 G.5 H.5 G.5 E.5 F.5 A.5 H1.5 G.5 E.5 G.5 A.5 F.5 D.5 F.5 G1.5 E.5 F.5 A.5 H.5 A.5 G.5 E.5 D.5 G.5 C3"]]);
 document.querySelectorAll('.gift').forEach(b=>b.onclick=()=>{document.getElementById('gift').textContent=b.dataset.gift;confetti()});
 document.getElementById('send').onclick=()=>{const w=document.getElementById('wish');document.getElementById('sent').textContent=w.value.trim()?'✨ Your wish is on its way. May it come true!':'Type a wish first';if(w.value.trim()){w.value='';confetti()}};
+const capsuleKey='rajBirthdayTimeCapsule',capsuleNote=document.getElementById('capsuleNote'),capsuleStatus=document.getElementById('capsuleStatus');
+const prompts=['What is one class 9–12 moment that still makes you laugh?','What would you like to remember about our school days five years from now?','Write one thing you appreciate about a good friend.','What is one dream you hope to chase after class 12?'];
+document.getElementById('prompt').onclick=()=>{document.getElementById('promptText').textContent=prompts[Math.floor(Math.random()*prompts.length)];capsuleNote.focus()};
+document.getElementById('saveNote').onclick=()=>{const note=capsuleNote.value.trim();if(!note){capsuleStatus.textContent='Write a note first, then save it here.';return}try{localStorage.setItem(capsuleKey,note);capsuleStatus.textContent='Saved in this browser 💌'}catch(e){capsuleStatus.textContent='This browser could not save the note. You can copy it before leaving.'}};
+document.getElementById('readNote').onclick=()=>{try{const note=localStorage.getItem(capsuleKey);if(note){capsuleNote.value=note;capsuleStatus.textContent='Your saved note is open.'}else capsuleStatus.textContent='There is no saved note yet.'}catch(e){capsuleStatus.textContent='Saved notes are unavailable in this browser.'}};
+document.getElementById('clearNote').onclick=()=>{try{localStorage.removeItem(capsuleKey);capsuleNote.value='';capsuleStatus.textContent='The saved note was cleared.'}catch(e){capsuleStatus.textContent='Could not clear the saved note.'}};
+document.getElementById('sharePage').onclick=async()=>{const shareStatus=document.getElementById('shareStatus'),shareData={title:document.title,text:'A birthday surprise for Raj 🎂',url:location.href};try{if(navigator.share)await navigator.share(shareData);else if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(location.href);shareStatus.textContent='Page link copied. Send it to Raj!'}else{shareStatus.textContent='Copy this page link from your browser address bar and send it to Raj.'}}catch(e){if(e.name!=='AbortError')shareStatus.textContent='Could not share automatically. Copy the page link from your address bar.'}};
 const curtain=document.getElementById('curtain');
 document.body.style.overflow='hidden';
 curtain.onclick=()=>{curtain.classList.add('open');play(2);setTimeout(()=>{curtain.remove();document.body.style.overflow='';document.querySelector('main').inert=false;confetti()},2900)};
