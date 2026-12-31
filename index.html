@@ -98,7 +98,7 @@ main #balloon{background:none;box-shadow:none}
 
 <h2>Your birthday songs</h2>
 <p class="c">Dosti Ka Taaj</p>
-<audio controls preload="metadata" style="width:100%;max-width:480px"><source src="Dosti_Ka_Taaj.mp3" type="audio/mpeg">Your browser does not support audio playback.</audio>
+<audio id="uploadedSong" controls preload="metadata" style="width:100%;max-width:480px"><source src="Dosti_Ka_Taaj.mp3" type="audio/mpeg">Your browser does not support audio playback.</audio>
 <button data-song="0">▶ Happy Birthday</button>
 <button data-song="1">▶ Our friendship song</button>
 <button id="stop">■ Stop music</button>
@@ -144,10 +144,13 @@ const songs=[
 [["From class nine to twelve, side by side","C.5 D.5 E1 E.5 E.5 D.5 C.5 D2"],["Through every test, through every ride","D.5 E.5 F1 F.5 F.5 E.5 D.5 E2"],["So blow your candles, Raj, and cheer","E.5 F.5 H1 H.5 H.5 E.5 C.5 A2"],["Your friend is wishing you the best year!","G.5 A.5 B1 B.5 D.5 E.5 D.5 C3"]]];
 let ac,nodes=[],timers=[];
 const lyric=document.getElementById('lyric');
-function stop(){nodes.forEach(o=>{try{o.stop()}catch(e){}});timers.forEach(clearTimeout);nodes=[];timers=[];lyric.textContent='Tap a song and turn up your volume'}
+const uploadedSong=document.getElementById('uploadedSong');
+function stop(){nodes.forEach(o=>{try{o.stop()}catch(e){}});timers.forEach(clearTimeout);nodes=[];timers=[];uploadedSong.pause();uploadedSong.currentTime=0;lyric.textContent='Tap a song and turn up your volume'}
 function tone(f,t,d,v,type){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d);nodes.push(o)}
 function play(i){
-stop();ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();
+stop();
+if(i===1){lyric.textContent='Playing Dosti Ka Taaj 🎶';uploadedSong.play().catch(()=>{lyric.textContent='Could not play Dosti Ka Taaj. Use the audio player controls to try again.'});return}
+ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();
 let t=0;const beat=.46,start=ac.currentTime+.1;
 songs[i].forEach(([words,notes])=>{
 timers.push(setTimeout(()=>lyric.textContent=words,t*1000));
@@ -171,7 +174,7 @@ document.getElementById('clearNote').onclick=()=>{try{localStorage.removeItem(ca
 document.getElementById('sharePage').onclick=async()=>{const shareStatus=document.getElementById('shareStatus'),shareData={title:document.title,text:'A birthday surprise for Raj 🎂',url:location.href};try{if(navigator.share)await navigator.share(shareData);else if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(location.href);shareStatus.textContent='Page link copied. Send it to Raj!'}else{shareStatus.textContent='Copy this page link from your browser address bar and send it to Raj.'}}catch(e){if(e.name!=='AbortError')shareStatus.textContent='Could not share automatically. Copy the page link from your address bar.'}};
 const curtain=document.getElementById('curtain');
 document.body.style.overflow='hidden';
-curtain.onclick=()=>{curtain.classList.add('open');play(2);setTimeout(()=>{curtain.remove();document.body.style.overflow='';document.querySelector('main').inert=false;confetti()},2900)};
+curtain.onclick=()=>{curtain.classList.add('open');play(1);setTimeout(()=>{curtain.remove();document.body.style.overflow='';document.querySelector('main').inert=false;confetti()},2900)};
 const balloon=document.getElementById('balloon'),score=document.getElementById('score'),go=document.getElementById('go');
 let hits=0,left=0,clock;
 function move(){balloon.style.left=Math.random()*80+'%';balloon.style.top=Math.random()*75+'%';balloon.style.filter='hue-rotate('+Math.random()*360+'deg)'}
