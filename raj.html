@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Birthday, Raj Bharti</title>
+<meta name="claude:search" content="A birthday card for Raj Bharti styled like a school blackboard. It plays birthday songs, has a cake with candles to blow out, and a letter about a friendship from class 9 to class 12.">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--board:#1f4a3d;--wood:#8a5a32;--chalk:#f4f6ee;--yellow:#ffe27a;--pink:#ff9fb2;--blue:#a5d8ff;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:dark}
+*{box-sizing:inherit}
+body{margin:0;background:var(--wood);color:var(--chalk);font:17px/1.75 Nunito,sans-serif}
+main{max-width:680px;margin:12px auto;background:var(--board);padding:28px 22px 40px;border:3px solid #0004;border-radius:6px;text-align:center}
+h1,h2,.hand{font-family:Caveat,cursive;line-height:1.1}
+h1{font-size:clamp(3rem,13vw,5.4rem);color:var(--yellow);margin:.1em 0}
+h2{font-size:2.2rem;color:var(--blue);margin:1.8em 0 .5em}
+.hand{font-size:1.7rem}
+button{font:700 1rem Nunito,sans-serif;background:var(--chalk);color:var(--board);border:0;border-radius:30px;padding:11px 20px;margin:5px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.cake{width:230px;margin:40px auto 10px}
+.candles{display:flex;justify-content:space-around;padding:0 30px}
+.candle{width:11px;height:46px;background:repeating-linear-gradient(45deg,var(--pink) 0 6px,var(--chalk) 6px 12px);position:relative}
+.candle:before{content:"";position:absolute;bottom:100%;left:-2px;width:15px;height:24px;background:radial-gradient(#fff 15%,var(--yellow) 45%,#ff8a3d);border-radius:50% 50% 50% 50%/65% 65% 35% 35%;animation:f .5s infinite alternate}
+.out .candle:before{display:none}
+@keyframes f{to{transform:scale(.85,1.1) rotate(4deg)}}
+.tier{height:58px;background:var(--pink);border-top:14px solid var(--chalk);border-radius:8px 8px 0 0}
+.tier+.tier{background:var(--blue);margin:0 -18px;border-radius:8px}
+p{text-align:left;margin:0 0 1em}
+p.c{text-align:center}
+ol{list-style:none;padding:0;text-align:left}
+li{border-bottom:2px dashed #fff4;padding:8px 0}
+li b{font:700 1.6rem Caveat,cursive;color:var(--yellow);display:block}
+#lyric{min-height:2.6em;color:var(--yellow);text-align:center}
+.bit{position:fixed;top:-20px;width:9px;height:15px;pointer-events:none;animation:d 3s linear forwards}
+@keyframes d{to{transform:translateY(110vh) rotate(700deg)}}
+@media (prefers-reduced-motion:reduce){.candle:before{animation:none}.bit{display:none}}
+#curtain{position:fixed;inset:0;z-index:9;width:100%;margin:0;padding:0;border:0;border-radius:0;background:none;overflow:hidden}
+#curtain i{position:absolute;top:0;bottom:0;width:50.5%;background:repeating-linear-gradient(90deg,#6d0718 0,#c01b32 30px,#6d0718 60px);box-shadow:0 0 30px #000;transition:transform 2.8s ease-in-out}
+#curtain i:first-child{left:0;transform-origin:left}
+#curtain i+i{right:0;transform-origin:right}
+#curtain span{position:relative;display:inline-block;background:#ffe27a;color:#5a0613;padding:14px 26px;border-radius:40px;font:700 2rem Caveat,cursive}
+#curtain.open{pointer-events:none}
+#curtain.open i{transform:scaleX(.02)}
+#curtain.open span{display:none}
+#sky{position:relative;height:300px;border:2px dashed #fff6;border-radius:12px;overflow:hidden}
+#balloon{position:absolute;left:40%;top:35%;font-size:3.2rem;background:none;padding:0;margin:0;display:none}
+@media (prefers-reduced-motion:reduce){#curtain i{transition:none}}
+:root{--board:#1b0b3b;--wood:#07021a;--yellow:#fff23d;--pink:#ff2fb3;--blue:#2ff3ff}
+body{background:var(--wood)}
+body:before,body:after{content:"";position:fixed;inset:-50%;pointer-events:none;background:conic-gradient(#ff2fb388,#0000 12%,#2ff3ff88 25%,#0000 37%,#fff23d77 50%,#0000 62%,#5dff6a77 75%,#0000 87%,#ff2fb388);animation:spin 14s linear infinite}
+body:after{animation-duration:20s;animation-direction:reverse;opacity:.6}
+@keyframes spin{to{transform:rotate(360deg)}}
+main{position:relative;z-index:1;background:#1b0b3be6;border:4px solid var(--pink);border-radius:22px;animation:glow 8s linear infinite}
+@keyframes glow{0%,100%{box-shadow:0 0 30px #ff2fb3;border-color:#ff2fb3}33%{box-shadow:0 0 30px #2ff3ff;border-color:#2ff3ff}66%{box-shadow:0 0 30px #fff23d;border-color:#fff23d}}
+h1{background:linear-gradient(90deg,#ff2fb3,#fff23d,#5dff6a,#2ff3ff,#c77dff,#ff2fb3) 0 0/200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:slide 6s linear infinite}
+@keyframes slide{to{background-position:200% 0}}
+h2{text-shadow:0 0 12px var(--pink)}
+main button{background:linear-gradient(90deg,#ff2fb3,#8a3dff,#007cf0);color:#fff;box-shadow:0 0 12px #ff2fb388}
+main #balloon{background:none;box-shadow:none}
+.ball{width:90px;height:90px;margin:0 auto;border-radius:50%;background:repeating-linear-gradient(0deg,#0005 0 2px,#0000 2px 11px),repeating-linear-gradient(90deg,#fff 0 9px,#9aa4c8 9px 11px,#2ff3ff 11px 20px,#ff9fe0 20px 22px);box-shadow:inset -16px -16px 24px #0008,0 0 35px #fff;animation:roll 3s linear infinite}
+@keyframes roll{to{background-position:0 0,44px 0}}
+@media (prefers-reduced-motion:reduce){body:before,body:after,main,h1,.ball{animation:none}}
+</style>
+</head>
+<body>
+<button id="curtain" aria-label="Open the curtains"><i></i><i></i><span>Raj, tap to open your surprise 🎁</span></button>
+<main inert>
+<div class="ball" aria-hidden="true"></div>
+<h1>Happy Birthday,<br>Raj Bharti!</h1>
+<p class="c hand">To my very close friend 🎂</p>
+
+<div class="cake" id="cake" aria-label="Birthday cake with candles">
+<div class="candles"><i class="candle"></i><i class="candle"></i><i class="candle"></i><i class="candle"></i></div>
+<div class="tier"></div><div class="tier"></div>
+</div>
+<button id="blow">Blow out the candles</button>
+
+<h2>Balloon pop game</h2>
+<p class="c">Pop 15 balloons in 20 seconds to unlock your birthday wish.</p>
+<div id="sky"><button id="balloon" aria-label="Pop the balloon">🎈</button></div>
+<p class="c hand" id="score" aria-live="polite">Ready?</p>
+<button id="go">Start game</button>
+
+<h2>Pick your gifts</h2>
+<button class="gift" data-gift="A lifetime supply of my friendship. No returns! 🤝">🎁 Gift 1</button>
+<button class="gift" data-gift="One treat from me, on a day you choose. 🍕">🎁 Gift 2</button>
+<button class="gift" data-gift="Best of luck for your class 12 boards. You can do it! 📚">🎁 Gift 3</button>
+<p class="c hand" id="gift" aria-live="polite">Tap a box to open it</p>
+
+<h2>Make a wish</h2>
+<input id="wish" maxlength="80" placeholder="Type your wish" aria-label="Your wish" style="font:inherit;padding:10px 14px;border-radius:30px;border:0;width:100%;max-width:320px">
+<button id="send">Send it to the stars</button>
+<p class="c hand" id="sent" aria-live="polite"></p>
+
+<h2>A birthday video for you</h2>
+<!--video--><iframe style="width:100%;aspect-ratio:16/9;border:0" src="https://www.youtube.com/embed/MYylwJ4IJ-A" title="Happy Birthday song" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen onload=""></iframe>
+<p class="c"><a href="https://www.youtube.com/watch?v=MYylwJ4IJ-A" target="_blank" rel="noopener" style="color:#ffe27a">Watch the birthday song on YouTube</a></p><!--/video-->
+
+<h2>Your birthday songs</h2>
+<button data-song="0">▶ Happy Birthday</button>
+<button data-song="1">▶ Our friendship song</button>
+<button id="stop">■ Stop music</button>
+<p class="hand" id="lyric" aria-live="polite">Tap a song and turn up your volume</p>
+
+<h2>What your friendship means to me</h2>
+<p>Dear Raj,</p>
+<p>When we became friends in class 9, I did not know that I was meeting someone who would matter this much to me. Back then you were a classmate. Today, in class 12, you are one of the most important people in my life, and I cannot picture my school years without you.</p>
+<p>You have been there on the ordinary days and on the hard ones. With you, a boring period becomes a good memory, a bad mark feels less heavy and good news feels twice as big. I can be myself around you, without pretending or choosing my words carefully. That kind of comfort is rare, and I am truly grateful for it.</p>
+<p>A real friend does not only clap when you win. A real friend stays when things go wrong, tells you the truth when you need it and believes in you when you are not sure of yourself. You are that friend to me.</p>
+<p>School is almost over, and soon our timetables, colleges and cities may be different. I hope our friendship stays the same. Wherever life takes us, I want to keep sharing news, jokes and birthdays with you.</p>
+<p>I wish you good health, a happy heart, great results in your board exams and the courage to chase every dream you have. Happy birthday, my friend. Thank you for being you.</p>
+<p class="hand">Always your friend ❤️</p>
+
+<h2>Four classes, one friendship</h2>
+<ol>
+<li><b>Class 9</b>Where it all began.</li>
+<li><b>Class 10</b>Boards, pressure and a friend to share it with.</li>
+<li><b>Class 11</b>New subjects, same friend.</li>
+<li><b>Class 12</b>The last school year, and a friendship for many more.</li>
+</ol>
+</main>
+<script>
+const N={G:392,A:440,B:494,C:523,D:587,E:659,F:698,H:784};
+const songs=[
+[["Happy birthday to you","G.75 G.25 A1 G1 C1 B2"],["Happy birthday to you","G.75 G.25 A1 G1 D1 C2"],["Happy birthday, dear Raj","G.75 G.25 H1 E1 C1 B1 A2"],["Happy birthday to you!","F.75 F.25 E1 C1 D1 C3"]],
+[["From class nine to twelve, side by side","C.5 D.5 E1 E.5 E.5 D.5 C.5 D2"],["Through every test, through every ride","D.5 E.5 F1 F.5 F.5 E.5 D.5 E2"],["So blow your candles, Raj, and cheer","E.5 F.5 H1 H.5 H.5 E.5 C.5 A2"],["Your friend is wishing you the best year!","G.5 A.5 B1 B.5 D.5 E.5 D.5 C3"]]];
+let ac,nodes=[],timers=[];
+const lyric=document.getElementById('lyric');
+function stop(){nodes.forEach(o=>{try{o.stop()}catch(e){}});timers.forEach(clearTimeout);nodes=[];timers=[];lyric.textContent='Tap a song and turn up your volume'}
+function tone(f,t,d,v,type){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d);nodes.push(o)}
+function play(i){
+stop();ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();
+let t=0;const beat=.46,start=ac.currentTime+.1;
+songs[i].forEach(([words,notes])=>{
+timers.push(setTimeout(()=>lyric.textContent=words,t*1000));
+notes.split(' ').forEach(n=>{const f=N[n[0]],d=+n.slice(1)*beat;tone(f,start+t,d*1.1,.22,'triangle');tone(f/2,start+t,d,.07,'sine');t+=d})});
+timers.push(setTimeout(()=>lyric.textContent='Happy birthday, Raj! 🎉',t*1000));
+}
+function confetti(){for(let i=0;i<70;i++){const s=document.createElement('i');s.className='bit';s.style.left=Math.random()*100+'vw';s.style.background=['#ffe27a','#ff9fb2','#a5d8ff','#fff'][i%4];s.style.animationDelay=Math.random()+'s';document.body.append(s);setTimeout(()=>s.remove(),4200)}}
+document.querySelectorAll('[data-song]').forEach(b=>b.onclick=()=>{play(+b.dataset.song);confetti()});
+document.getElementById('stop').onclick=stop;
+const blow=document.getElementById('blow'),cake=document.getElementById('cake');
+blow.onclick=()=>{const out=cake.classList.toggle('out');blow.textContent=out?'Light the candles again':'Blow out the candles';if(out)confetti()};
+songs.push([["🎶 The curtain rises for Raj 🎶","C.5 E.5 G.5 H.5 G.5 E.5 F.5 A.5 H1.5 G.5 E.5 G.5 A.5 F.5 D.5 F.5 G1.5 E.5 F.5 A.5 H.5 A.5 G.5 E.5 D.5 G.5 C3"]]);
+document.querySelectorAll('.gift').forEach(b=>b.onclick=()=>{document.getElementById('gift').textContent=b.dataset.gift;confetti()});
+document.getElementById('send').onclick=()=>{const w=document.getElementById('wish');document.getElementById('sent').textContent=w.value.trim()?'✨ Your wish is on its way. May it come true!':'Type a wish first';if(w.value.trim()){w.value='';confetti()}};
+const curtain=document.getElementById('curtain');
+document.body.style.overflow='hidden';
+curtain.onclick=()=>{curtain.classList.add('open');play(2);setTimeout(()=>{curtain.remove();document.body.style.overflow='';document.querySelector('main').inert=false;confetti()},2900)};
+const balloon=document.getElementById('balloon'),score=document.getElementById('score'),go=document.getElementById('go');
+let hits=0,left=0,clock;
+function move(){balloon.style.left=Math.random()*80+'%';balloon.style.top=Math.random()*75+'%';balloon.style.filter='hue-rotate('+Math.random()*360+'deg)'}
+function show(){score.textContent='Popped '+hits+' of 15, '+left+' seconds left'}
+function end(msg){clearInterval(clock);balloon.style.display='none';go.style.display='';go.textContent='Play again';score.textContent=msg}
+go.onclick=()=>{hits=0;left=20;go.style.display='none';balloon.style.display='block';move();show();clock=setInterval(()=>{left--;if(left<=0)end('Time is up! You popped '+hits+'. Try again!');else show()},1000)};
+balloon.onclick=()=>{hits++;if(hits>=15){end('You won! Wish unlocked: may this year bring you joy, success and lots of cake! 🎉');confetti()}else{move();show()}};
+</script>
+</body>
+</html>
